@@ -61,7 +61,7 @@ O desenvolvimento deste portfólio permitiu colocar em prática os conhecimentos
 
 Também foi uma oportunidade de trabalhar com diferentes propriedades e recursos do CSS, compreender melhor a relação entre estrutura e apresentação visual e desenvolver uma página que representa minha trajetória na área de tecnologia.
 
-## Autora
+## Feito por:
 
 **Ana Clara Mingarelli Versiani**
 
