@@ -1,4 +1,6 @@
 
+/* CORES DO PROJETO */
+/* Criei variáveis para reutilizar as mesmas cores no site. */
 :root {
     --azul: #17243A;
     --fundo: #F5F2EB;
@@ -7,16 +9,20 @@
     --texto: #454B55;
 }
 
+/* CONFIGURAÇÃO GERAL */
+/* Retiro as margens e os espaçamentos padrões dos elementos. */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+/* Faz a rolagem entre as seções ficar suave. */
 html {
     scroll-behavior: smooth;
 }
 
+/* Configura a fonte, as cores e o espaçamento dos textos. */
 body {
     font-family: Arial, sans-serif;
     color: var(--texto);
@@ -24,24 +30,27 @@ body {
     line-height: 1.6;
 }
 
+/* Impede que as imagens ultrapassem o espaço disponível. */
 img {
     max-width: 100%;
     display: block;
 }
 
+/* Retira o sublinhado dos links e mantém a cor do elemento. */
 a {
     color: inherit;
     text-decoration: none;
 }
 
+/* Define uma largura para o conteúdo e centraliza na página. */
 .container {
     width: 90%;
     max-width: 1120px;
     margin: auto;
 }
 
-/* Cabeçalho */
-
+/* CABEÇALHO */
+/* Mantém o cabeçalho fixo no topo durante a rolagem. */
 .cabecalho {
     background: var(--azul);
     color: var(--branco);
@@ -50,44 +59,52 @@ a {
     z-index: 10;
 }
 
+/* Utiliza Flexbox para alinhar a logo e os itens do menu. */
 .navegacao, .menu {
     display: flex;
     align-items: center;
     justify-content: space-between;
 }
 
+/* Define a altura mínima da navegação. */
 .navegacao {
     min-height: 75px;
 }
 
+/* Configura a aparência da logo. */
 .logo {
     font-family: Georgia, serif;
     font-size: 1.4rem;
 }
 
+/* Aplica a cor dourada em partes dos títulos e da logo. */
 .logo span, h1 span, h2 span {
     color: var(--dourado);
 }
 
+/* Cria espaço entre os links e retira os marcadores da lista. */
 .menu {
     gap: 25px;
     list-style: none;
 }
 
+/* Deixa a mudança de cor dos links mais suave. */
 .menu a {
     transition: 0.3s;
 }
 
+/* Muda a cor do link quando o cursor passa sobre ele. */
 .menu a:hover {
     color: var(--dourado);
 }
 
+/* Esconde o botão do menu na versão de computador. */
 .menu-abrir {
     display: none;
 }
 
-/* Apresentação */
-
+/* APRESENTAÇÃO */
+/* Define o tamanho mínimo e centraliza o conteúdo verticalmente. */
 .hero {
     min-height: 600px;
     display: flex;
@@ -96,6 +113,7 @@ a {
     background: var(--azul);
 }
 
+/* Divide a apresentação em duas colunas usando Grid. */
 .hero-conteudo {
     display: grid;
     grid-template-columns: 1.2fr 0.8fr;
@@ -104,12 +122,14 @@ a {
     padding: 60px 0;
 }
 
+/* Estiliza o pequeno texto acima do título principal. */
 .sobretitulo {
     color: var(--dourado);
     font-size: 0.8rem;
     margin-bottom: 15px;
 }
 
+/* Define o tamanho, a fonte e o espaçamento do título. */
 .hero h1 {
     font-family: Georgia, serif;
     font-size: 3.5rem;
@@ -117,17 +137,20 @@ a {
     margin-bottom: 20px;
 }
 
+/* Limita a largura da descrição para facilitar a leitura. */
 .hero-descricao {
     max-width: 570px;
     margin-bottom: 25px;
 }
 
+/* Organiza os botões em linha e permite que mudem de linha. */
 .hero-acoes, .contato-acoes {
     display: flex;
     flex-wrap: wrap;
     gap: 15px;
 }
 
+/* Cria um estilo padrão para os botões. */
 .botao {
     display: inline-block;
     padding: 12px 22px;
@@ -136,20 +159,24 @@ a {
     transition: 0.3s;
 }
 
+/* Movimenta o botão um pouco para cima ao passar o cursor. */
 .botao:hover {
     transform: translateY(-3px);
 }
 
+/* Define as cores do botão de destaque. */
 .botao-destaque {
     background: var(--dourado);
     color: var(--azul);
 }
 
+/* Cria uma borda dourada nos botões sem preenchimento. */
 .botao-contorno, .botao-contorno-claro {
     color: var(--branco);
     border: 1px solid var(--dourado);
 }
 
+/* Define o tamanho e a borda da área da foto. */
 .foto-moldura {
     width: 330px;
     aspect-ratio: 4 / 5;
@@ -158,26 +185,30 @@ a {
     border: 2px solid var(--dourado);
 }
 
+/* Faz a imagem preencher a moldura sem ficar distorcida. */
 .foto-moldura img {
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
 
+/* Esconde um detalhe visual que não será exibido. */
 .foto-detalhe {
     display: none;
 }
 
+/* Esconde o elemento de rolagem. */
 .rolar {
     display: none;
 }
 
-/* Seções */
-
+/* CONFIGURAÇÃO DAS SEÇÕES */
+/* Define o espaçamento interno das seções. */
 .secao {
     padding: 80px 0;
 }
 
+/* Padroniza os títulos das seções. */
 .secao h2, .contato h2 {
     font-family: Georgia, serif;
     color: var(--azul);
@@ -185,10 +216,12 @@ a {
     margin-bottom: 25px;
 }
 
+/* Mantém o fundo claro nas seções sobre e habilidades. */
 .sobre, .habilidades {
     background: var(--fundo);
 }
 
+/* Divide o conteúdo da seção sobre mim em colunas. */
 .sobre-conteudo {
     display: grid;
     grid-template-columns: 1.5fr 0.8fr;
@@ -196,26 +229,31 @@ a {
     align-items: center;
 }
 
+/* Divide o texto em duas colunas para organizar a leitura. */
 .sobre-texto {
     column-count: 2;
     column-gap: 25px;
 }
 
+/* Adiciona espaço abaixo dos parágrafos. */
 .sobre-texto p, .interesses-colunas p {
     margin-bottom: 15px;
 }
 
+/* Destaca uma parte do conteúdo com fundo branco e borda dourada. */
 .sobre-destaque {
     padding: 25px;
     background: var(--branco);
     border-left: 4px solid var(--dourado);
 }
 
+/* Aumenta o tamanho e muda a cor das aspas decorativas. */
 .aspas {
     color: var(--dourado);
     font-size: 3rem;
 }
 
+/* Estiliza o texto dentro do bloco de destaque. */
 .sobre-destaque p {
     color: var(--azul);
     font-family: Georgia, serif;
@@ -223,6 +261,7 @@ a {
     margin: 15px 0;
 }
 
+/* Cria uma pequena linha dourada como detalhe visual. */
 .linha-dourada {
     display: block;
     width: 55px;
@@ -231,23 +270,26 @@ a {
     margin-bottom: 15px;
 }
 
-/* Projetos */
-
+/* PROJETOS */
+/* Define o fundo branco para as seções de projetos e interesses. */
 .projetos, .interesses {
     background: var(--branco);
 }
 
+/* Limita a largura do texto introdutório. */
 .introducao-secao {
     max-width: 680px;
     margin-bottom: 30px;
 }
 
+/* Organiza os projetos em duas colunas de mesmo tamanho. */
 .grade-projetos {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 25px;
 }
 
+/* Estiliza os cards e impede que o conteúdo ultrapasse as bordas. */
 .card-projeto {
     background: var(--fundo);
     border: 1px solid #E5E0D6;
@@ -255,35 +297,42 @@ a {
     overflow: hidden;
 }
 
+/* Define a altura das imagens dos projetos. */
 .imagem-projeto {
     height: 240px;
 }
 
+/* Faz as imagens preencherem o espaço disponível. */
 .imagem-projeto img {
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
 
+/* Cria espaçamento interno nas informações dos projetos. */
 .projeto-info {
     padding: 22px;
 }
 
+/* Define a aparência do texto que indica o status do projeto. */
 .projeto-status {
     color: #526A58;
     font-size: 0.75rem;
     font-weight: bold;
 }
 
+/* Utiliza outra cor para identificar projetos em andamento. */
 .status-andamento {
     color: #8B6B36;
 }
 
+/* Define a cor e o espaçamento dos títulos dos projetos. */
 .projeto-info h3 {
     color: var(--azul);
     margin: 10px 0;
 }
 
+/* Organiza as etiquetas das tecnologias utilizadas. */
 .tags {
     display: flex;
     flex-wrap: wrap;
@@ -291,6 +340,7 @@ a {
     margin: 15px 0;
 }
 
+/* Estiliza cada etiqueta individualmente. */
 .tags span {
     background: var(--azul);
     color: var(--branco);
@@ -299,13 +349,14 @@ a {
     font-size: 0.75rem;
 }
 
+/* Padroniza os textos menores dos projetos e habilidades. */
 .projeto-nota, .nota-habilidades {
     color: #737780;
     font-size: 0.85rem;
 }
 
-/* Habilidades e interesses */
-
+/* HABILIDADES E INTERESSES */
+/* Organiza as habilidades em linha e permite a quebra automática. */
 .habilidades-lista {
     display: flex;
     flex-wrap: wrap;
@@ -313,6 +364,7 @@ a {
     margin-top: 25px;
 }
 
+/* Cria bordas e espaçamentos para cada habilidade. */
 .habilidades-lista span {
     padding: 10px 18px;
     border: 1px solid var(--dourado);
@@ -321,33 +373,38 @@ a {
     background: var(--branco);
 }
 
+/* Adiciona espaço acima da observação das habilidades. */
 .nota-habilidades {
     margin-top: 20px;
 }
 
+/* Divide os interesses em duas colunas. */
 .interesses-colunas {
     column-count: 2;
     column-gap: 40px;
     max-width: 900px;
 }
 
-/* Contato e rodapé */
-
+/* CONTATO E RODAPÉ */
+/* Define o fundo azul e os espaçamentos da seção de contato. */
 .contato {
     padding: 80px 0;
     color: var(--branco);
     background: var(--azul);
 }
 
+/* Deixa o título de contato branco para contrastar com o fundo. */
 .contato h2 {
     color: var(--branco);
 }
 
+/* Limita a largura dos parágrafos e adiciona espaço abaixo. */
 .contato-conteudo > p:not(.sobretitulo) {
     max-width: 650px;
     margin-bottom: 25px;
 }
 
+/* Estiliza o botão de impressão. */
 .botao-imprimir {
     margin-top: 25px;
     padding: 8px 0;
@@ -358,12 +415,14 @@ a {
     cursor: pointer;
 }
 
+/* Define as cores e o espaçamento do rodapé. */
 .rodape {
     padding: 22px 0;
     color: var(--branco);
     background: #111B2B;
 }
 
+/* Distribui as informações do rodapé usando Flexbox. */
 .rodape-conteudo {
     display: flex;
     justify-content: space-between;
@@ -371,23 +430,30 @@ a {
     font-size: 0.85rem;
 }
 
+/* Destaca os links do rodapé com a cor dourada. */
 .rodape a {
     color: var(--dourado);
 }
 
-/* Responsividade */
-
+/* RESPONSIVIDADE */
+/* Aplica ajustes quando a tela tem até 800 pixels de largura. */
 @media (max-width: 800px) {
+
+    /* Diminui o espaço entre os elementos da apresentação. */
     .hero-conteudo {
         gap: 25px;
     }
 
+    /* Coloca o conteúdo sobre mim em apenas uma coluna. */
     .sobre-conteudo {
         grid-template-columns: 1fr;
     }
 }
 
+/* Aplica ajustes para telas menores, como celulares. */
 @media (max-width: 650px) {
+
+    /* Mostra o botão que abre o menu no celular. */
     .menu-abrir {
         display: block;
         color: var(--branco);
@@ -396,6 +462,7 @@ a {
         font-size: 1.7rem;
     }
 
+    /* Esconde o menu inicialmente e prepara sua posição. */
     .menu {
         display: none;
         position: absolute;
@@ -408,39 +475,48 @@ a {
         align-items: flex-start;
     }
 
+    /* Mostra o menu quando a classe menu-visivel é adicionada. */
     .menu.menu-visivel {
         display: flex;
     }
 
+    /* Coloca o texto e a imagem da apresentação um abaixo do outro. */
     .hero-conteudo {
         grid-template-columns: 1fr;
         text-align: center;
     }
 
+    /* Diminui o título para caber melhor na tela. */
     .hero h1 {
         font-size: 2.5rem;
     }
 
+    /* Centraliza os botões da apresentação. */
     .hero-acoes {
         justify-content: center;
     }
 
+    /* Diminui a largura da moldura da foto. */
     .foto-moldura {
         width: 260px;
     }
 
+    /* Diminui os espaçamentos das seções no celular. */
     .secao {
         padding: 55px 0;
     }
 
+    /* Deixa os textos em apenas uma coluna. */
     .sobre-texto, .interesses-colunas {
         column-count: 1;
     }
 
+    /* Organiza os projetos um abaixo do outro. */
     .grade-projetos {
         grid-template-columns: 1fr;
     }
 
+    /* Centraliza as informações do rodapé. */
     .rodape-conteudo {
         flex-direction: column;
         text-align: center;
