@@ -1,0 +1,695 @@
+
+
+/* Fontes locais: utilizam fontes disponíveis no computador.
+   Se não estiverem instaladas, o navegador usa as alternativas. */
+@font-face {
+    font-family: "TituloElegante";
+    src: local("Georgia");
+    font-weight: 400 700;
+}
+
+@font-face {
+    font-family: "TextoInterface";
+    src: local("Arial");
+    font-weight: 400 700;
+}
+
+:root {
+    --azul: #17243A;
+    --off-white: #F5F2EB;
+    --dourado: #C5A46D;
+    --branco: #FFFFFF;
+    --cinza: #343B46;
+    --texto: #454B55;
+    --sombra: rgba(23, 36, 58, 0.12);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "TextoInterface", Arial, sans-serif;
+    color: var(--texto);
+    background-color: var(--off-white);
+    line-height: 1.7;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: currentColor;
+    text-decoration: none;
+}
+
+.container {
+    width: min(1120px, 90%);
+    margin: 0 auto;
+}
+
+.cabecalho {
+    background: linear-gradient(110deg, #17243A, #26364F);
+    color: var(--branco);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 3px 18px rgba(0, 0, 0, 0.12);
+}
+
+.navegacao {
+    min-height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.logo {
+    font-family: "TituloElegante", Georgia, serif;
+    font-size: 1.35rem;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.logo span,
+h1 span,
+h2 span {
+    color: var(--dourado);
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    list-style: none;
+}
+
+.menu a {
+    color: var(--branco);
+    font-size: 0.92rem;
+    transition: color 0.3s ease, transform 0.3s ease;
+    display: inline-block;
+}
+
+.menu a:hover {
+    color: var(--dourado);
+    transform: translateY(-2px);
+}
+
+.menu-abrir {
+    display: none;
+    border: 0;
+    background: transparent;
+    color: var(--branco);
+    font-size: 1.7rem;
+    cursor: pointer;
+}
+
+/* Apresentação inicial: múltiplos backgrounds e gradiente. */
+.hero {
+    min-height: 610px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    color: var(--branco);
+    background:
+        radial-gradient(circle at 85% 20%, rgba(197, 164, 109, 0.18), transparent 28%),
+        linear-gradient(120deg, #17243A 0%, #26364F 65%, #34445A 100%);
+}
+
+.hero-fundo {
+    position: absolute;
+    width: 360px;
+    height: 360px;
+    border: 1px solid rgba(197, 164, 109, 0.24);
+    border-radius: 50%;
+    right: -110px;
+    bottom: -170px;
+    transform: rotate(18deg) scale(1.1);
+}
+
+.hero-conteudo {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    align-items: center;
+    gap: 70px;
+    padding-top: 70px;
+    padding-bottom: 70px;
+    position: relative;
+    z-index: 1;
+}
+
+.sobretitulo {
+    color: var(--dourado);
+    font-size: 0.76rem;
+    font-weight: bold;
+    letter-spacing: 2.2px;
+    margin-bottom: 14px;
+}
+
+.hero h1 {
+    font-family: "TituloElegante", Georgia, serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 1.12;
+    margin-bottom: 22px;
+}
+
+.hero-descricao {
+    max-width: 570px;
+    color: #E2E5EA;
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+}
+
+.hero-acoes,
+.contato-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.botao {
+    display: inline-block;
+    padding: 12px 21px;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.botao:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+.botao-destaque {
+    color: var(--azul);
+    background: linear-gradient(115deg, #D7BD8F, #B99152);
+}
+
+.botao-contorno {
+    color: var(--branco);
+    border: 1px solid var(--dourado);
+}
+
+.foto-moldura {
+    width: min(330px, 100%);
+    aspect-ratio: 4 / 5;
+    justify-self: center;
+    position: relative;
+    padding: 10px;
+    border: 2px solid var(--dourado);
+    border-image: linear-gradient(145deg, #E2CC9F, #9B7844, #E2CC9F) 1;
+    animation: aparecer 1s ease both;
+}
+
+.foto-moldura img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.foto-detalhe {
+    position: absolute;
+    width: 70px;
+    height: 70px;
+    right: -22px;
+    bottom: -22px;
+    border-right: 3px solid var(--dourado);
+    border-bottom: 3px solid var(--dourado);
+}
+
+.rolar {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    color: var(--dourado);
+    font-size: 1.8rem;
+    animation: flutuar 1.8s ease-in-out infinite;
+}
+
+/* Seções gerais */
+.secao {
+    padding: 95px 0;
+}
+
+.secao h2,
+.contato h2 {
+    font-family: "TituloElegante", Georgia, serif;
+    color: var(--azul);
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    line-height: 1.2;
+    margin-bottom: 30px;
+}
+
+.sobre {
+    background: var(--off-white);
+}
+
+.sobre-conteudo {
+    display: grid;
+    grid-template-columns: 1.5fr 0.8fr;
+    gap: 55px;
+    align-items: center;
+}
+
+.sobre-texto {
+    column-count: 2;
+    column-gap: 30px;
+}
+
+.sobre-texto p {
+    break-inside: avoid;
+    margin-bottom: 16px;
+}
+
+.sobre-destaque {
+    padding: 30px;
+    background-color: var(--branco);
+    border-left: 4px solid var(--dourado);
+    box-shadow: 0 12px 35px var(--sombra);
+}
+
+.aspas {
+    color: var(--dourado);
+    font-family: Georgia, serif;
+    font-size: 4rem;
+    line-height: 0.8;
+}
+
+.sobre-destaque p {
+    color: var(--azul);
+    font-family: Georgia, serif;
+    font-size: 1.35rem;
+    font-style: italic;
+    margin: 10px 0 22px;
+}
+
+.linha-dourada {
+    display: block;
+    width: 55px;
+    height: 2px;
+    background: linear-gradient(90deg, #C5A46D, #E8D7B6);
+    margin-bottom: 15px;
+}
+
+.sobre-destaque small {
+    color: var(--cinza);
+    font-size: 0.65rem;
+    letter-spacing: 1px;
+}
+
+/* Projetos */
+.projetos {
+    background: #FFFFFF;
+}
+
+.introducao-secao {
+    max-width: 680px;
+    margin-top: -15px;
+    margin-bottom: 35px;
+}
+
+.grade-projetos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.card-projeto {
+    background: var(--off-white);
+    border: 1px solid #E5E0D6;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px var(--sombra);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.card-projeto:hover {
+    transform: translateY(-7px) scale(1.01);
+    box-shadow: 0 18px 38px rgba(23, 36, 58, 0.18);
+}
+
+.imagem-projeto {
+    height: 245px;
+    overflow: hidden;
+    background: #EAE6DE;
+}
+
+.imagem-projeto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 0.45s ease;
+}
+
+.card-projeto:hover .imagem-projeto img {
+    transform: scale(1.04);
+}
+
+.projeto-info {
+    padding: 25px;
+}
+
+.projeto-status {
+    color: #526A58;
+    font-size: 0.68rem;
+    font-weight: bold;
+    letter-spacing: 1.2px;
+}
+
+.status-andamento {
+    color: #8B6B36;
+}
+
+.projeto-info h3 {
+    color: var(--azul);
+    font-family: Georgia, serif;
+    font-size: 1.35rem;
+    margin: 8px 0 12px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0 12px;
+}
+
+.tags span {
+    background: var(--azul);
+    color: var(--branco);
+    border-radius: 20px;
+    padding: 4px 11px;
+    font-size: 0.75rem;
+}
+
+.projeto-nota {
+    color: #737780;
+    font-size: 0.82rem;
+    font-style: italic;
+}
+
+/* Habilidades */
+.habilidades {
+    background: var(--off-white);
+}
+
+.habilidades-lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin-top: 30px;
+}
+
+.habilidades-lista span {
+    padding: 12px 19px;
+    border: 1px solid var(--dourado);
+    border-radius: 4px;
+    color: var(--azul);
+    background: rgba(255, 255, 255, 0.72);
+    font-weight: bold;
+    transition: color 0.3s ease, background 0.3s ease, transform 0.3s ease;
+}
+
+.habilidades-lista span:hover {
+    color: var(--branco);
+    background: var(--azul);
+    transform: translateY(-3px);
+}
+
+.nota-habilidades {
+    margin-top: 22px;
+    color: #737780;
+    font-size: 0.86rem;
+}
+
+/* Interesses: também utiliza CSS Columns. */
+.interesses {
+    background: #FFFFFF;
+}
+
+.interesses-colunas {
+    column-count: 2;
+    column-gap: 50px;
+    max-width: 900px;
+}
+
+.interesses-colunas p {
+    break-inside: avoid;
+    margin-bottom: 15px;
+}
+
+/* Contato: gradiente número 2. */
+.contato {
+    padding: 85px 0;
+    color: var(--branco);
+    background: linear-gradient(115deg, #17243A, #34445A);
+}
+
+.contato h2 {
+    color: var(--branco);
+    margin-bottom: 18px;
+}
+
+.contato-conteudo > p:not(.sobretitulo) {
+    max-width: 650px;
+    color: #E0E3E8;
+    margin-bottom: 25px;
+}
+
+.botao-contorno-claro {
+    color: var(--branco);
+    border: 1px solid var(--dourado);
+}
+
+.botao-imprimir {
+    display: block;
+    margin-top: 28px;
+    padding: 8px 0;
+    color: #E6D4B1;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--dourado);
+    cursor: pointer;
+    font: inherit;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.botao-imprimir:hover {
+    color: var(--branco);
+    transform: translateX(4px);
+}
+
+/* Rodapé: gradiente número 3. */
+.rodape {
+    color: var(--branco);
+    background: linear-gradient(100deg, #111B2B, #26364F);
+    padding: 22px 0;
+}
+
+.rodape-conteudo {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    font-size: 0.85rem;
+}
+
+.rodape a {
+    color: var(--dourado);
+}
+
+/* Animações com @keyframes. */
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(25px) rotate(-2deg);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) rotate(0);
+    }
+}
+
+@keyframes flutuar {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(7px);
+    }
+}
+
+/* Responsividade */
+@media (max-width: 800px) {
+    .menu {
+        gap: 15px;
+    }
+
+    .hero-conteudo {
+        gap: 35px;
+    }
+
+    .sobre-conteudo {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+}
+
+@media (max-width: 650px) {
+    .navegacao {
+        min-height: 68px;
+    }
+
+    .menu-abrir {
+        display: block;
+    }
+
+    .menu {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        width: 100%;
+        padding: 20px 5%;
+        background: var(--azul);
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .menu.menu-visivel {
+        display: flex;
+    }
+
+    .hero {
+        min-height: auto;
+    }
+
+    .hero-conteudo {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 65px;
+        padding-bottom: 80px;
+    }
+
+    .hero-descricao {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-acoes {
+        justify-content: center;
+    }
+
+    .foto-moldura {
+        width: min(260px, 80%);
+    }
+
+    .rolar {
+        display: none;
+    }
+
+    .secao {
+        padding: 65px 0;
+    }
+
+    .sobre-texto,
+    .interesses-colunas {
+        column-count: 1;
+    }
+
+    .grade-projetos {
+        grid-template-columns: 1fr;
+    }
+
+    .imagem-projeto {
+        height: 220px;
+    }
+
+    .rodape-conteudo {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* Versão específica para impressão e salvamento em PDF. */
+@page {
+    size: A4;
+    margin: 1.5cm;
+}
+
+@media print {
+    body {
+        color: #222222;
+        background: #FFFFFF;
+        font-size: 11pt;
+    }
+
+    .cabecalho,
+    .rolar,
+    .hero-acoes,
+    .botao-imprimir,
+    .rodape a,
+    .menu-abrir {
+        display: none !important;
+    }
+
+    .hero,
+    .contato,
+    .rodape {
+        color: #222222;
+        background: #FFFFFF;
+    }
+
+    .hero-conteudo {
+        grid-template-columns: 1.5fr 0.7fr;
+        padding: 20px 0;
+    }
+
+    .hero h1,
+    .hero-descricao,
+    .contato h2,
+    .contato-conteudo > p:not(.sobretitulo) {
+        color: #222222;
+    }
+
+    .secao,
+    .contato {
+        padding: 25px 0;
+    }
+
+    .card-projeto,
+    .sobre-destaque {
+        box-shadow: none;
+        break-inside: avoid;
+    }
+
+    .grade-projetos {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    a {
+        text-decoration: none;
+    }
+
+    img {
+        max-height: 220px;
+        object-fit: contain;
+    }
+
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
